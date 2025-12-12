@@ -201,10 +201,19 @@ export default function Roulette({ options }: RouletteProps) {
       {/* 結果表示 */}
       {result && (
         <div className="mt-4 animate-bounce">
-          <div className="bg-white border-2 border-[#4ECDC4] rounded-2xl px-8 py-6 text-center shadow-lg">
-            <p className="text-sm text-[#4ECDC4] mb-2">結果</p>
-            <p className="text-3xl font-bold text-[#2d2a3e]">{result}</p>
-          </div>
+          {(() => {
+            const resultIndex = options.indexOf(result);
+            const resultColor = COLORS[resultIndex % COLORS.length];
+            return (
+              <div 
+                className="bg-white border-2 rounded-2xl px-8 py-6 text-center shadow-lg"
+                style={{ borderColor: resultColor }}
+              >
+                <p className="text-sm font-bold mb-2 text-[#2d2a3e]">結果</p>
+                <p className="text-3xl font-bold text-[#2d2a3e]">{result}</p>
+              </div>
+            );
+          })()}
         </div>
       )}
 
@@ -229,4 +238,3 @@ export default function Roulette({ options }: RouletteProps) {
     </div>
   );
 }
-
