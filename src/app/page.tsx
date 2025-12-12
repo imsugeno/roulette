@@ -3,10 +3,12 @@
 import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 import Roulette from "@/components/Roulette";
+import OptionsEditor from "@/components/OptionsEditor";
 
 function RouletteContent() {
   const searchParams = useSearchParams();
   const optionsParam = searchParams.get("options");
+  const editMode = searchParams.get("edit") === "1";
 
   // カンマ区切りの選択肢をパース
   const options = optionsParam
@@ -15,6 +17,9 @@ function RouletteContent() {
         .map((opt) => opt.trim())
         .filter((opt) => opt.length > 0)
     : [];
+
+  // 編集モードまたは選択肢がない場合はエディターを表示
+  const showEditor = editMode || options.length === 0;
 
   return (
     <main className="min-h-screen flex flex-col items-center justify-center p-4 md:p-8">
@@ -27,12 +32,11 @@ function RouletteContent() {
         </p>
       </div>
 
-      <Roulette options={options} />
-
-      <footer className="mt-12 text-center text-[#5a5670] text-xs">
-        <p className="mb-2">使い方: URLに <code className="bg-white/80 px-2 py-0.5 rounded text-[#2d2a3e]">?options=選択肢1,選択肢2,選択肢3</code> を追加</p>
-        <p>例: <code className="bg-white/80 px-2 py-0.5 rounded text-[#2d2a3e]">?options=ラーメン,カレー,寿司,うどん</code></p>
-      </footer>
+      {showEditor ? (
+        <OptionsEditor initialOptions={options} />
+      ) : (
+        <Roulette options={options} />
+      )}
     </main>
   );
 }

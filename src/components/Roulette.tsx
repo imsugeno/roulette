@@ -234,6 +234,17 @@ export default function Roulette({ options }: RouletteProps) {
             </span>
           ))}
         </div>
+        <div className="mt-4 text-center">
+          <a
+            href={`/?edit=1&options=${encodeURIComponent(options.join(","))}`}
+            className="text-sm text-[#7866FF] hover:underline"
+          >
+            選択肢を編集する
+          </a>
+        </div>
+        <p className="mt-3 text-xs text-[#5a5670] text-center">
+          ⭐ このページをブックマークすると、いつでも同じ選択肢でルーレットを回せます
+        </p>
       </div>
     </div>
   );
