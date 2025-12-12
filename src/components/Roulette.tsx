@@ -44,9 +44,14 @@ export default function Roulette({ options }: RouletteProps) {
     // 回転終了後に結果を計算
     setTimeout(() => {
       // 最終的な角度から選択肢を決定（上部の矢印が指す位置）
-      const normalizedAngle = (360 - (totalRotation % 360) + 90) % 360;
+      // ホイールは時計回りに回転するので、矢印が指す角度は -totalRotation
+      // セグメントは -90度（12時）から始まるので、その分を考慮
       const segmentAngle = 360 / options.length;
-      const selectedIndex = Math.floor(normalizedAngle / segmentAngle);
+      const normalizedRotation = ((totalRotation % 360) + 360) % 360;
+      // 矢印は上部（0度=12時の位置）にあり、セグメント0は-90度から始まる
+      // 回転後、矢印が指す角度は (360 - normalizedRotation) 度
+      const pointerAngle = (360 - normalizedRotation + 360) % 360;
+      const selectedIndex = Math.floor(pointerAngle / segmentAngle);
       const clampedIndex = selectedIndex % options.length;
 
       setResult(options[clampedIndex]);
